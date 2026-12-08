@@ -1,0 +1,38 @@
+# Blinkit Delivery Performance Analysis
+
+## Executive Summary
+
+Blinkit's delivery performance was analysed using 6,000 simulated orders across 13 dark stores from 5 October to 1 November 2026. Overall SLA compliance was **79.01%**, against the business target of 80%.
+
+## Audience and Decision
+
+**Audience:** Regional Operations Director and Regional Operations Team.
+
+**Decision required:** Prioritise operational investigation and improvement in the weakest cluster-time combinations.
+
+## Data and Method
+
+The analysis used the project orders database and exported SQL summaries. Cancelled orders were excluded from SLA calculations. An order was considered within SLA when delivery time was less than or equal to 10 minutes.
+
+## Key Findings
+
+1. Overall SLA compliance was **79.01%**, slightly below the 80% target.
+2. Compliance declined from **80.97% in the first seven days** to **76.14% in the last seven days**.
+3. Evening was the weakest time band at **69.17%**, while Morning performed best at **89.92%**.
+4. Whitefield-Lunch was the weakest cluster-time cell at **42.63%**. Andheri-Evening was also weak at **48.49%**.
+5. Fruits & Vegetables had the lowest category compliance at **62.40%**.
+
+## Recommendations
+
+1. **Investigate** Whitefield-Lunch operations first, reviewing staffing, order volume and dispatch processes.
+2. **Review** Andheri-Evening performance and identify operational bottlenecks during the evening period.
+3. **Examine** Fruits & Vegetables orders for handling and preparation delays.
+4. **Monitor** daily SLA compliance and compare weekly performance against the 80% target.
+
+## Next Steps
+
+The Regional Operations Director should assign cluster-level investigations within seven days of reviewing the findings. Operations teams should report corrective actions and track SLA performance weekly.
+
+## Limitations
+
+The dataset is simulated and covers only four weeks. The analysis identifies performance patterns but does not establish the causes of delays. Daily results may fluctuate with order volumes. The findings should be validated against actual operational data before implementation.

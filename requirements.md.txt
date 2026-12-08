@@ -1,0 +1,105 @@
+# Blinkit Delivery SLA Diagnostic
+
+## Project Overview
+
+**Project Objective:** Identify the dark-store clusters, hour bands and product categories where delivery SLA compliance is weakest in Mumbai and Bengaluru.
+
+**Business Problem:** The regional operations director currently receives a weekly city-wide compliance figure. This does not identify which clusters or time bands require operational intervention.
+
+**Project Scope:** This diagnostic uses four weeks of simulated order data from 5 October 2026 to 1 November 2026. It analyses delivery compliance using SQLite, spreadsheet statistics and a dashboard specification.
+
+**SLA Definition:** A delivered order is compliant when `delivery_minutes <= 10`. Cancelled orders are excluded from the compliance calculation.
+
+**Target:** At least 80% of delivered orders should arrive within 10 minutes in every cluster and every hour band.
+
+## 1. Stakeholder Grid
+
+| Stakeholder | Interest | Influence | Quadrant | Action |
+|---|---|---|---|---|
+| Regional Operations Director | Cares a lot | Can change, approve or block the work | Manage Closely | Review findings weekly and obtain approval for operational decisions |
+| Dark-Store Managers | Cares a lot | Can change the work | Manage Closely | Share cluster-level findings and discuss staffing or operational changes |
+| Rider-Fleet Lead | Cares a lot | Can change the work | Manage Closely | Coordinate rider allocation for weak clusters and time bands |
+| Finance Team | Cares less | Can change, approve or block the work | Keep Satisfied | Share the cost implications of proposed operational changes |
+| Data Team | Cares a lot | Can change the work | Manage Closely | Validate the source data, delivery-time records and compliance calculations |
+| Category Team | Cares a lot | Cannot change the work | Keep Informed | Share category-level compliance findings and relevant updates |
+| Customers | Cares a lot | Cannot change the work | Keep Informed | Consider customer experience and complaints when interpreting findings |
+
+**Official number owners:** The Data Team is responsible for validating the official delivery-time records and compliance calculations used in this diagnostic. The Regional Operations Director owns the operational compliance target and uses the KPI for review decisions.
+
+## 2. Questions and Playback
+
+### Rewritten Questions
+
+**1. Original:** "Do you want a bar chart or a line chart?"
+
+**Rewritten:** "How would you like to compare delivery performance across clusters, hour bands and time periods to identify where action is needed?"
+
+**Why the original was poor:** It focuses on chart preference instead of the business decision.
+
+**2. Original:** "Should it be real-time?"
+
+**Rewritten:** "How frequently do you need delivery performance information to make effective operational decisions?"
+
+**Why the original was poor:** It assumes real-time information is necessary without understanding the decision frequency.
+
+**3. Original:** "Do you need every late order listed?"
+
+**Rewritten:** "What level of detail would help you identify underperforming clusters and decide where operational intervention is required?"
+
+**Why the original was poor:** It focuses on listing individual orders instead of identifying meaningful patterns.
+
+### Playback
+
+The regional operations director initially requested a real-time dashboard listing every late order across all stores. However, her actual requirement is to identify which dark-store clusters and hour bands are failing to meet the 10-minute delivery promise. She needs a weekly view because daily decisions are not required. I will build a diagnostic using four weeks of simulated order data, analyse compliance by city, cluster, hour band and product category, calculate statistics for the three weakest focus cells, and prepare a dashboard specification and decision report to support staffing, rider allocation and promotion decisions.
+
+## 3. Ask → Need → Build
+
+| What the Director Asked For | What She Actually Needs | What We Will Build |
+|---|---|---|
+| A real-time dashboard of every late order | Identify underperforming clusters and hours for operational action | A weekly dashboard showing compliance by cluster and hour band |
+| One city-wide compliance figure | Compare performance across individual clusters | SQL analysis of city-wise and cluster-wise compliance |
+| Every late order listed | Understand recurring delivery-performance bottlenecks | A ranked view of the weakest cluster-hour cells |
+| Better delivery performance | Know whether the 10-minute promise is being achieved | A KPI measuring the percentage of delivered orders completed within 10 minutes |
+| Better operational decisions | Identify where staffing, rider allocation or promotion changes may be required | A one-page report with evidence-based recommendations |
+
+### Need Statement
+
+The Regional Operations Director needs to identify underperforming dark-store clusters and hour bands through a weekly delivery compliance review so that staffing, rider allocation and promotional decisions can improve delivery performance.
+
+## 4. KPI Definition
+
+| Field | Definition |
+|---|---|
+| Name | Sub-10-Minute Compliance |
+| Definition | Percentage of delivered orders completed within 10 minutes |
+| Question Answered | What percentage of delivered orders meet the 10-minute delivery promise? |
+| Formula | (Number of delivered orders with delivery_minutes <= 10 / Total delivered orders) × 100 |
+| Counted On | Delivered orders only; cancelled orders are excluded |
+| Date Used | order_date |
+| Cut By | City, dark-store cluster, hour band and product category |
+| Target | At least 80% in every cluster and every hour band |
+| Deadline | End of the next quarter |
+| Starting Point | 79.01% overall compliance |
+| Owner | Regional Operations Director |
+| Source | orders table in blinkit_sla.db |
+
+### Boundary Note
+
+The SLA boundary must be explicitly defined because an order delivered in exactly 10 minutes counts as on time under the fixed `delivery_minutes <= 10` rule. Using the strict `< 10` rule would exclude these exactly-10-minute orders. Part B calculates overall compliance as 79.01% using `<= 10`, compared with 57.75% using `< 10`. This difference demonstrates why the boundary rule must remain consistent across SQL queries, spreadsheet calculations and reporting.
+
+## 5. Decision Log
+
+| Date | Decision | Agreed By | Reason |
+|---|---|---|---|
+| 2026-12-06 | Use `delivery_minutes <= 10` as the official SLA compliance rule | Data Analyst and Regional Operations Director | Ensures a consistent 10-minute boundary across all calculations and reports |
+| 2026-12-06 | Use a weekly diagnostic instead of a real-time late-order dashboard | Data Analyst and Regional Operations Director | The director needs recurring cluster and hour-band insights for operational decisions, not individual real-time alerts |
+
+## 6. Out of Scope
+
+1. **Real-time rider tracking:** This project uses historical simulated order data and is designed for weekly performance diagnosis, not live rider monitoring.
+
+2. **Individual customer-level investigation:** The objective is to identify recurring performance patterns by cluster, hour band and category, not investigate individual customer complaints.
+
+3. **Definitive root-cause attribution:** The available dataset can identify where compliance is weak but cannot independently prove whether staffing, traffic, rider availability or another factor caused the delay.
+
+

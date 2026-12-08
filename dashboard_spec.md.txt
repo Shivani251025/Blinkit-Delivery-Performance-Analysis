@@ -1,0 +1,53 @@
+# Tableau Dashboard Specification
+
+## Dashboard Overview
+
+**Title:** Blinkit Delivery Performance Analysis
+
+**Dashboard size:** Fixed – 1200 × 768 pixels
+
+**Purpose:** Monitor delivery SLA compliance and identify weak cluster-time combinations.
+
+## Worksheet Specifications
+
+| Worksheet | Data Source | Visualisation |
+|---|---|---|
+| Big Numbers | kpi_summary.csv | KPI summary |
+| Daily Trend | Daily Compliance | Line chart |
+| Cluster-Band Heatmap | Cells | Heatmap |
+| Category Compliance | category_compliance.csv | Bar chart |
+| Worst N Focus Cells | Focus Minutes | Average delivery time |
+
+## KPI Metrics
+
+- Total Orders: 6,000
+- Cancelled Orders: 384
+- Within SLA Orders: 4,437
+- SLA Compliance: 79.01%
+
+## Dashboard Layout
+
+The dashboard contains five worksheets. Big Numbers provides the headline KPIs. Daily Trend shows daily compliance. Cluster-Band Heatmap compares cluster performance across time bands. Category Compliance compares product categories. Worst N Focus Cells highlights selected operational problem areas.
+
+## Filters and Interactions – To Verify
+
+- City filter should apply only to Cluster-Band Heatmap.
+- Selecting a heatmap cell should filter the related focus-cell view.
+- Whitefield-Lunch should show 42.63% compliance when selected.
+- Other worksheets should remain unaffected by the city filter.
+
+## Parameter Requirement – To Complete
+
+Create a parameter named `Worst N`:
+- Data type: Integer
+- Allowable values: Range
+- Minimum: 3
+- Maximum: 7
+- Step size: 1
+- Current value: 3
+
+Connect the parameter to the Worst N Focus Cells view.
+
+## Validation
+
+Compare Tableau KPI values and chart results with the corresponding CSV exports and Excel workbook before submission.
